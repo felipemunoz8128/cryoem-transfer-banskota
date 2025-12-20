@@ -1,0 +1,72 @@
+# Cryo-EM Motion Correction Pipeline Configuration
+#
+# BEFORE RUNNING: You need to fill in the Globus endpoint IDs below.
+# Run these commands to find them:
+#   Local:  globus endpoint local-id
+#   BU SCC: globus endpoint search "BU SCC Globus Collection"
+
+# Globus endpoints
+globus:
+  source_endpoint: "ee55a6eb-c65b-11f0-9450-0affcdd38b9d"  # Lab workstation (where external drive is)
+  dest_endpoint: "79b9c32e-8780-4f0b-b809-40e45e88511e"   # BU SCC Globus Collection
+
+# Paths
+paths:
+  # Local paths (on your Mac)
+  # dataset_dir should contain a raw_data/ folder with grid subfolders
+  # Results will be saved to dataset_dir/motion_corrected/{grid_name}/
+  dataset_dir: "/Volumes/SB_lab_18TB/20251217_test"  # UPDATE THIS PER DATASET
+
+  # Cluster paths (BU SCC)
+  cluster_input: "/projectnb/banskotalab/fgmunoz/motioncor/input"
+  cluster_output: "/projectnb/banskotalab/fgmunoz/motioncor/output"
+
+# SSH connection to BU SCC
+ssh:
+  host: "scc1.bu.edu"
+  user: "fgmunoz"
+  # Uses SSH key authentication - ensure your key is set up
+
+# Batch settings
+batch:
+  max_size_gb: 450  # Max batch size in GB (leave headroom below 500GB limit)
+
+# MotionCor3 settings
+# IMPORTANT: Update pixsize and fmdose for each dataset!
+motioncor3:
+  executable: "/projectnb/banskotalab/fgmunoz/MotionCor3/MotionCor3"
+  patch: "5 5"
+  kv: 200
+  pixsize: 2.512      # Pixel size in Angstroms - ADJUST PER DATASET
+  fmdose: 1.46        # Frame dose in e-/A^2 - ADJUST PER DATASET
+  gpu: 0              # GPU device number
+
+# SGE job settings
+# Note: GPU/CPU resources are configured in lib/motioncor_job.sh
+# Current settings: gpus=1, gpu_c=7.0, gpu_memory=80G, omp 8 cores
+
+# Error handling
+retry:
+  max_attempts: 3
+  delay_seconds: 60
+
+# Email notifications via Gmail
+# To set up:
+# 1. Go to https://myaccount.google.com/apppasswords
+# 2. Create an app password for "Mail"
+# 3. Paste the 16-character password below (no spaces)
+notifications:
+  enabled: true
+  email: "fgmunoz@bu.edu"              # Where to send notifications
+  smtp_server: "smtp.gmail.com"
+  smtp_port: 587
+  smtp_user: "YOUR_GMAIL@gmail.com"
+  smtp_password: "YOUR_APP_PASSWORD_HERE"
+  on_batch_complete: true
+  on_error: true
+  on_pipeline_complete: true
+
+# Polling intervals (seconds)
+polling:
+  transfer_check: 30    # How often to check Globus transfer status
+  job_check: 60         # How often to check SGE job status

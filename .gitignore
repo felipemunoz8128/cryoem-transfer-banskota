@@ -1,0 +1,23 @@
+# Virtual environment
+venv/
+
+# State and logs (generated at runtime)
+state/
+logs/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+
+# Config contains sensitive credentials - use template instead
+config.yaml
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.swp
