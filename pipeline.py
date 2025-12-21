@@ -384,10 +384,21 @@ class MotionCorrectionPipeline:
             local_dw_output = Path(self.config.local_results) / grid_name
             local_dw_output.mkdir(parents=True, exist_ok=True)
 
-            dw_files = list(local_mc_output.glob("*_DW.mrc"))
-            for dw_file in dw_files:
-                shutil.copy2(dw_file, local_dw_output / dw_file.name)
-            logger.info(f"  Copied {len(dw_files)} DW micrographs")
+            # Get basenames of files in this batch to only copy their DW outputs
+            batch_files_info = self.batch_manager.get_batch_files_info(batch_id)
+            batch_basenames = {Path(f.name).stem for f in batch_files_info}  # e.g., "FoilHole_123_Fractions"
+
+            # Only copy DW files from this batch
+            copied_count = 0
+            for dw_file in local_mc_output.glob("*_DW.mrc"):
+                # DW filename: FoilHole_123_Fractions_MC_DW.mrc
+                # Check if any batch file basename is a prefix of this DW file
+                for basename in batch_basenames:
+                    if dw_file.name.startswith(basename):
+                        shutil.copy2(dw_file, local_dw_output / dw_file.name)
+                        copied_count += 1
+                        break
+            logger.info(f"  Copied {copied_count} DW micrographs")
 
             # Step 4: Clean up cluster
             logger.info(f"[Batch {batch_id}] Step 4/4: Cleaning up cluster...")
