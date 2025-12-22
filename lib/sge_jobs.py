@@ -94,8 +94,13 @@ class SGEJobManager:
         Returns:
             Job ID
         """
+        # Create logs directory on cluster for SGE output
+        log_dir = f"{output_dir}/logs"
+        self.create_directories(log_dir)
+
         # Build qsub command - job script contains all resource requests
-        qsub_cmd = f"qsub -N {job_name} {script_path} {input_dir} {output_dir}"
+        # -o directs stdout/stderr to the logs subdirectory
+        qsub_cmd = f"qsub -N {job_name} -o {log_dir} {script_path} {input_dir} {output_dir}"
 
         result = self._run_ssh_cmd(qsub_cmd)
 

@@ -356,6 +356,8 @@ class MotionCorrectionPipeline:
             # All MotionCor3 output goes to motioncor3_output/{grid}/
             local_mc_output = Path(self.config.local_motioncor_output) / grid_name
             local_mc_output.mkdir(parents=True, exist_ok=True)
+            # Create logs subfolder for SGE job logs
+            (local_mc_output / "logs").mkdir(exist_ok=True)
 
             download_task_id = self._retry_operation(
                 self.globus.transfer_directory,
