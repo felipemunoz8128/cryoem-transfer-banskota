@@ -1,5 +1,8 @@
 #!/bin/bash -l
 
+# SGE Project/Account - Change this to your lab's project name if different
+# Default: banskotalab (Banskota Lab at BU SCC)
+# To find your project: run "qstat -f" and look at available queues
 #$ -P banskotalab
 #$ -j y
 #$ -l gpus=1

@@ -18,13 +18,15 @@ paths:
   dataset_dir: "/Volumes/SB_lab_18TB/20251217_test"  # UPDATE THIS PER DATASET
 
   # Cluster paths (BU SCC)
-  cluster_input: "/projectnb/banskotalab/fgmunoz/motioncor/input"
-  cluster_output: "/projectnb/banskotalab/fgmunoz/motioncor/output"
+  # Replace YOUR_PROJECT with your lab's project name (e.g., banskotalab)
+  # Replace YOUR_USERNAME with your SCC username
+  cluster_input: "/projectnb/YOUR_PROJECT/YOUR_USERNAME/motioncor/input"
+  cluster_output: "/projectnb/YOUR_PROJECT/YOUR_USERNAME/motioncor/output"
 
 # SSH connection to BU SCC
 ssh:
   host: "scc1.bu.edu"
-  user: "fgmunoz"
+  user: "YOUR_SCC_USERNAME"  # Your BU SCC username
   # Uses SSH key authentication - ensure your key is set up
 
 # Batch settings
@@ -34,7 +36,8 @@ batch:
 # MotionCor3 settings
 # IMPORTANT: Update pixsize and fmdose for each dataset!
 motioncor3:
-  executable: "/projectnb/banskotalab/fgmunoz/MotionCor3/MotionCor3"
+  # Path to MotionCor3 executable on the cluster
+  executable: "/projectnb/YOUR_PROJECT/YOUR_USERNAME/MotionCor3/MotionCor3"
   patch: "5 5"
   kv: 200
   pixsize: 2.512      # Pixel size in Angstroms - ADJUST PER DATASET
@@ -57,7 +60,7 @@ retry:
 # 3. Paste the 16-character password below (no spaces)
 notifications:
   enabled: true
-  email: "fgmunoz@bu.edu"              # Where to send notifications
+  email: "YOUR_EMAIL@bu.edu"           # Where to send notifications (your BU email)
   smtp_server: "smtp.gmail.com"
   smtp_port: 587
   smtp_user: "YOUR_GMAIL@gmail.com"
